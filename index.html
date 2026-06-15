@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciência da Computação - Gabriel Santos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#050816;
+color:#fff;
+overflow-x:hidden;
+}
+canvas{
+position:fixed;
+inset:0;
+z-index:-1;
+}
+.progress{
+position:fixed;
+top:0;left:0;height:4px;width:0;
+background:#00d9ff;
+z-index:9999;
+}
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:30px;
+}
+.hero-content{max-width:900px}
+.badge{
+display:inline-block;
+padding:10px 18px;
+border:1px solid rgba(0,217,255,.4);
+border-radius:50px;
+background:rgba(0,217,255,.08);
+margin-bottom:20px;
+}
+.hero h1{
+font-size:4rem;
+text-shadow:0 0 25px #00d9ff;
+margin-bottom:15px;
+}
+.hero p{color:#b7c7d8;font-size:1.2rem;margin-bottom:25px}
+.btn{
+display:inline-block;
+padding:14px 28px;
+background:#00d9ff;
+color:#000;
+text-decoration:none;
+font-weight:bold;
+border-radius:12px;
+}
+.container{width:90%;max-width:1100px;margin:auto}
+.section-title{text-align:center;margin:40px 0 20px}
+.card{
+background:rgba(255,255,255,.07);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:20px;
+margin:20px 0;
+transition:.3s;
+border:1px solid rgba(255,255,255,.08);
+}
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 0 25px rgba(0,217,255,.4);
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+.stat{
+text-align:center;
+font-size:2rem;
+font-weight:bold;
+color:#00d9ff;
+}
+.timeline{
+border-left:3px solid #00d9ff;
+padding-left:20px;
+}
+.timeline div{margin:20px 0}
+.video-box{
+height:350px;
+display:flex;
+align-items:center;
+justify-content:center;
+border:2px dashed #00d9ff;
+border-radius:16px;
+font-size:1.3rem;
+}
+footer{
+text-align:center;
+padding:40px 20px;
+margin-top:30px;
+}
+#clock{margin-top:10px;color:#8aefff}
+@media(max-width:700px){
+.hero h1{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<canvas id="bg"></canvas>
+
+<section class="hero">
+<div class="hero-content">
+<div class="badge">🚀 Trabalho Escolar • Ciência da Computação</div>
+<h1>CIÊNCIA DA COMPUTAÇÃO</h1>
+<p id="typing"></p>
+<div id="clock"></div>
+<br>
+<a href="#conteudo" class="btn">Explorar</a>
+</div>
+</section>
+
+<div class="container" id="conteudo">
+
+<div class="card">
+<h2>O que é Ciência da Computação?</h2>
+<br>
+<p>
+A Ciência da Computação é a área que estuda computadores, programação,
+inteligência artificial, algoritmos, redes e sistemas tecnológicos.
+Ela está presente em aplicativos, jogos, sites e praticamente tudo que usamos hoje.
+</p>
+</div>
+
+<h2 class="section-title">📊 Estatísticas</h2>
+
+<div class="grid">
+<div class="card"><div class="stat">28M+</div>Programadores no mundo</div>
+<div class="card"><div class="stat">5B+</div>Usuários da internet</div>
+<div class="card"><div class="stat">90%</div>Das profissões usam tecnologia</div>
+</div>
+
+<h2 class="section-title">💻 Áreas da Computação</h2>
+
+<div class="grid">
+<div class="card">💻 <b>Programação</b><br><br>Criação de sites, aplicativos e jogos.</div>
+<div class="card">🤖 <b>Inteligência Artificial</b><br><br>Máquinas capazes de aprender.</div>
+<div class="card">🌐 <b>Redes</b><br><br>Comunicação entre dispositivos.</div>
+<div class="card">🔒 <b>Segurança Digital</b><br><br>Proteção de dados e sistemas.</div>
+</div>
+
+<h2 class="section-title">📜 História da Computação</h2>
+
+<div class="card timeline">
+<div><b>1940</b> - Primeiros computadores eletrônicos.</div>
+<div><b>1980</b> - Popularização dos computadores pessoais.</div>
+<div><b>2000</b> - Crescimento da internet.</div>
+<div><b>2020</b> - Avanço da Inteligência Artificial.</div>
+<div><b>2026</b> - Trabalho de Gabriel Santos 😎</div>
+</div>
+
+<h2 class="section-title">🎥 Vídeo do Trabalho</h2>
+
+<div class="card">
+<div class="video-box">
+COLOQUE SEU VIDEO AQUI
+</div>
+</div>
+
+</div>
+
+<footer>
+Desenvolvido por Gabriel Santos 🚀
+</footer>
+
+<script>
+const text="Tecnologia • Programação • Inteligência Artificial • Inovação";
+let i=0;
+function type(){
+ if(i<text.length){
+  document.getElementById("typing").textContent+=text.charAt(i++);
+  setTimeout(type,60);
+ }
+}
+type();
+
+function clock(){
+ document.getElementById("clock").textContent=new Date().toLocaleTimeString();
+}
+setInterval(clock,1000); clock();
+
+window.addEventListener("scroll",()=>{
+ const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+ document.getElementById("progress").style.width=(scrollY/h*100)+"%";
+});
+
+const c=document.getElementById("bg");
+const ctx=c.getContext("2d");
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize(); addEventListener("resize",resize);
+
+let p=[];
+for(let i=0;i<90;i++){
+ p.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5),vy:(Math.random()-.5)});
+}
+
+function draw(){
+ ctx.clearRect(0,0,c.width,c.height);
+
+ for(let a of p){
+  a.x+=a.vx; a.y+=a.vy;
+  if(a.x<0||a.x>c.width)a.vx*=-1;
+  if(a.y<0||a.y>c.height)a.vy*=-1;
+
+  ctx.beginPath();
+  ctx.arc(a.x,a.y,2,0,Math.PI*2);
+  ctx.fillStyle="#00d9ff";
+  ctx.fill();
+ }
+
+ for(let i=0;i<p.length;i++){
+  for(let j=i+1;j<p.length;j++){
+   let dx=p[i].x-p[j].x;
+   let dy=p[i].y-p[j].y;
+   let d=Math.sqrt(dx*dx+dy*dy);
+   if(d<120){
+    ctx.strokeStyle="rgba(0,217,255,"+(1-d/120)*0.25+")";
+    ctx.beginPath();
+    ctx.moveTo(p[i].x,p[i].y);
+    ctx.lineTo(p[j].x,p[j].y);
+    ctx.stroke();
+   }
+  }
+ }
+ requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
