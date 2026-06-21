@@ -18,6 +18,19 @@ position:fixed;
 inset:0;
 z-index:-1;
 }
+.video-box{
+    height:500px;
+    border-radius:15px;
+    overflow:hidden;
+    padding:0;
+}
+
+.video-box video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:black;
+}
 .progress{
 position:fixed;
 top:0;left:0;height:4px;width:0;
@@ -166,8 +179,18 @@ Ela está presente em aplicativos, jogos, sites e praticamente tudo que usamos h
 
 <div class="card">
 <div class="video-box">
-COLOQUE SEU VIDEO AQUI
+
+<iframe
+width="100%"
+height="100%"
+src="https://www.youtube.com/embed/udNMNVyyrME"
+title="Como a Tecnologia Muda o Mundo"
+frameborder="0"
+allowfullscreen>
+</iframe>
+
 </div>
+
 </div>
 
 </div>
